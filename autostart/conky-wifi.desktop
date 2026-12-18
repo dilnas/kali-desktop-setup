@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=WiFi Speed Monitor
+Comment=Conky widget showing WiFi speed and nearby networks
+Exec=sh -c "conky -c $HOME/.config/conky/conky.conf"
+X-GNOME-Autostart-enabled=true
+NoDisplay=false
+Hidden=false

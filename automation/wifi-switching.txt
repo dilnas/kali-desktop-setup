@@ -1,0 +1,5 @@
+ MONITOR MODE 
+ sudo ./wifi_mode.sh mon
+ 
+ wifi mode 
+ sudo ./wifi_mode.sh managed

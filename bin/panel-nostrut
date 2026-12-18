@@ -1,0 +1,10 @@
+#!/bin/sh
+# xfce4-panel re-sets its strut on changes; clear it so windows overlap the panel
+while true; do
+  for i in $(xdotool search --class xfce4-panel); do
+    xprop -id $i _NET_WM_STRUT_PARTIAL 2>/dev/null | grep -q "= 0, 0, [1-9]" && {
+      xprop -id $i -format _NET_WM_STRUT_PARTIAL 32c -set _NET_WM_STRUT_PARTIAL "0,0,0,0,0,0,0,0,0,0,0,0"
+      xprop -id $i -format _NET_WM_STRUT 32c -set _NET_WM_STRUT "0,0,0,0"; }
+  done
+  sleep 3
+done

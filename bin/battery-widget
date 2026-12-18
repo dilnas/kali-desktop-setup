@@ -1,0 +1,10 @@
+#!/bin/sh
+# start battery conky, then align it under the WiFi Speed Monitor conky (same left/right edge)
+pkill -f "conky -c .*battery.conf"
+conky -c "$HOME/.config/conky/battery.conf" &
+sleep 8
+mon=$(xdotool search --class '^Conky$' | head -1)
+bat=$(xdotool search --class ConkyBattery | head -1)
+eval $(xdotool getwindowgeometry --shell $mon)
+xdotool windowmove $bat $X $((Y + HEIGHT + 12))
+wait

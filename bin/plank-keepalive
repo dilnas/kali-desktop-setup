@@ -1,0 +1,3 @@
+#!/bin/sh
+export PATH=$HOME/.local/bin:/usr/bin:/bin XDG_DATA_DIRS=$HOME/.local/share:/usr/share GSETTINGS_SCHEMA_DIR=$HOME/.local/share/glib-2.0/schemas
+while true; do plank; sleep 2; done

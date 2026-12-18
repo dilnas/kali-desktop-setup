@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Devilspie2
+Comment=Applies window-matching rules (e.g. keeping Pixel Office sticky across all workspaces)
+Exec=devilspie2
+X-GNOME-Autostart-enabled=true
+Terminal=false

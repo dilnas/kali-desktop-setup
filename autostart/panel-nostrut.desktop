@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Panel no strut
+Exec=sh -c "$HOME/.local/bin/panel-nostrut"
+X-GNOME-Autostart-enabled=true

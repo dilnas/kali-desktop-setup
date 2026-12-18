@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Plank
+Exec=sh -c "$HOME/.local/bin/plank-keepalive"
+X-GNOME-Autostart-enabled=true

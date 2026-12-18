@@ -1,0 +1,64 @@
+diff --git a/pkgs/omdrop-owl.nix b/pkgs/omdrop-owl.nix
+index 382c901..e753539 100644
+--- a/pkgs/omdrop-owl.nix
++++ b/pkgs/omdrop-owl.nix
+@@ -14,7 +14,6 @@
+   libev,
+   libnl,
+   libpcap,
+-  networkmanager,
+   procps,
+   python3,
+   util-linux,
+@@ -75,7 +74,7 @@ let
+     iproute2
+     iputils
+     iw
+-    networkmanager
++    # no networkmanager: nmcli must match the running NetworkManager (1.58 nmcli vs 1.54 daemon: "No such method SetManaged"), so the host's is used
+     procps
+     util-linux
+   ];
+@@ -152,6 +151,11 @@ in
+             cp "${omdropAwdlSrc}/userspace/$f" "$libdir/$f"
+           done
+ 
++          # Always convert the station into the cell (upstream's AX211 path): on an
++          # AX201 (kernel 6.18, Kali) that path is the one seen joining channel 6.
++          substituteInPlace "$libdir/omdrop-discoverable" \
++            --replace-fail 'if iw phy "$phy" interface add "$IBSS" type ibss 2>/dev/null; then' 'if false; then'
++
+           chmod 755 "$libdir/omdrop-discoverable" "$libdir/owl" "$libdir/send-to-peer"
+           chmod 755 "$libdir"/*.py
+           chmod 644 "$libdir/owl-profiles"
+diff --git a/pkgs/omdrop-plugin.nix b/pkgs/omdrop-plugin.nix
+index 7c3051b..146462e 100644
+--- a/pkgs/omdrop-plugin.nix
++++ b/pkgs/omdrop-plugin.nix
+@@ -10,7 +10,6 @@
+   keyutils,
+   python3,
+   util-linux,
+-  networkmanager,
+   procps,
+   bash,
+ }:
+@@ -43,7 +42,7 @@ let
+     gnused
+     iproute2
+     util-linux
+-    networkmanager
++    # no networkmanager: nmcli must match the running NetworkManager (1.58 nmcli vs 1.54 daemon: "No such method SetManaged"), so the host's is used
+     procps
+     pythonEnv
+   ];
+@@ -113,6 +112,9 @@ in
+             --replace-fail "ip -6 addr" "${iproute2}/bin/ip -6 addr"
+           mkdir -p "$out/lib/systemd/user"
+           cp share/airdrop-receiver.service "$out/lib/systemd/user/airdrop-receiver.service"
++          # `omdrop on`/`setup` rewrite the user unit from $out/share, which was
++          # copied above before the substitution; give it the patched copy too.
++          cp share/airdrop-receiver.service "$out/share/airdrop-receiver.service"
+ 
+           install -Dm644 "$out/LICENSE" "$out/share/doc/$pname/LICENSE"
+           install -Dm644 "$out/README.md" "$out/share/doc/$pname/README.md"
